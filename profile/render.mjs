@@ -20,13 +20,13 @@ fs.mkdirSync(out,{recursive:true})
 let md,preview=''
 for(const dark of [true,false]){
  const mode=dark?'dark':'light'
- const [bg,border,fg,mut,...pal]=(dark?'140A0B 2E1A1C FBF3EC A98F8B 24100F 5A0D12 9A1218 E1141A FF5A5E':'FBF3EC EAD3CC 1E0B0C 7A5E5A F1E2DD F7C6BF F08A80 E1141A 9A0B10').split(' ').map(x=>'#'+x)
- const hot=pal[4],red=pal[3]
+ const [bg,border,fg,mut,...pal]=(dark?'111111 3C3C3C FAFAFA BEBEBE 272727 666666 919191 BDBDBD F0F0F0':'FAFAFA CCCCCC 141414 515151 E7E7E7 A0A0A0 777777 505050 202020').split(' ').map(x=>'#'+x)
+ const hot=pal[4],accent=pal[3]
  const rect=(x,y,w,h,c,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
  const sq=(x,y,w,c,r)=>rect(x,y,w,w,c,r)
  const txt=(x,y,s,size=24,c=fg,a='start')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" text-anchor="${a}">${esc(s)}</text>`
  const anim=(s,d=0,k='pop')=>`<g style="animation:${k} 12s ${(d-11.5).toFixed(3)}s infinite;transform-box:fill-box;transform-origin:center">${s}</g>`
- const title=(s)=>sq(34,31,16,red)+txt(65,49,s,26)
+ const title=(s)=>sq(34,31,16,accent)+txt(65,49,s,26)
  const pic=(name,alt,width,url)=>{
  const img=`<picture><source media="(prefers-color-scheme: dark)" srcset="${out}${name}-dark.svg"><img width="${width}%" src="${out}${name}-light.svg" alt="${esc(alt)}"></picture>`
  return url?`<a href="${esc(url)}">${img}</a>`:img
@@ -49,22 +49,22 @@ for(const dark of [true,false]){
  md+=pic(name,alt,width,url)+(width===100?'\n\n':' ')
  preview+='<img width="'+width+'%" src="'+out+name+'-'+mode+'.svg" alt="'+esc(alt)+'"> '
  }
- const shades=dark?['24100F','460F12','731016','AA151A','E1141A','FF6567','FFBDB6']:['F1E2DD','F9CFC7','F89589','E84240','BC1017','820B10','400C10']
+ const shades=dark?['101010','343434','606060','909090','B8B8B8','DEDEDE','FFFFFF']:['080808','292929','505050','767676','A0A0A0','CACACA','F2F2F2']
  let body=range(1600,i=>{
  const x=i%40,y=Math.floor(i/40),v=avatar?avatar[i]:255
- const level=avatar?(v>246?0:1+Math.round((dark?v:255-v)*5/255)):(glyph.D[Math.floor(y/5)-1]&(16>>Math.floor((x-8)/5))&&x>=8?5:0)
+ const level=avatar?Math.round(v*6/255):(glyph.D[Math.floor(y/5)-1]&(16>>Math.floor((x-8)/5))&&x>=8?5:0)
  return anim(sq(32+9*x,31+9*y,7,'#'+shades[level],1.6),(x+y)*.016)
  })
  body+=range(45*9,i=>{
  const x=i%45,y=Math.floor(i/45),a=445+x*17,b=73+y*17,k=x-2
  const on=k>=0&&k%6<5&&(glyph[cfg.user.toUpperCase()[Math.floor(k/6)]]?.[y-1]&(16>>(k%6)))
- return sq(a,b,14,pal[Math.floor(rand(i)**4*3)])+(on?anim('<rect x="'+a+'" y="'+b+'" width="14" height="14" rx="4"/>',x*.035,'glow'):'')
+ return sq(a,b,14,pal[Math.floor(rand(i)**4*2)])+(on?anim('<rect x="'+a+'" y="'+b+'" width="14" height="14" rx="4"/>',x*.035,'glow'):'')
  })
  await card('header',1280,420,'<g fill="'+hot+'">'+body+'</g>'+txt(446,283,cfg.name,38)+txt(446,330,cfg.role,28,hot)+txt(446,374,cfg.location,24,mut),cfg.name+' | '+cfg.role+' | '+cfg.location)
  body=title('git log --graph')+txt(1240,49,'HEAD -> master',22,hot,'end')
  cfg.about.forEach(([date,line],i)=>{
  const y=106+i*55
- body+=anim((i?rect(42,y-60,4,56,red):'')+sq(34,y-17,20,hot)+txt(84,y,createHash('sha1').update(line).digest('hex').slice(0,7),23,hot)+txt(218,y,line,26)+txt(1240,y,[data.weeks.at(-1)?.at(-1)?.date,'ongoing',data.dates.react_native_examen,data.dates.Examen_cpp][i]||date,22,mut,'end'),i*.3)
+ body+=anim((i?rect(42,y-60,4,56,accent):'')+sq(34,y-17,20,hot)+txt(84,y,createHash('sha1').update(line).digest('hex').slice(0,7),23,hot)+txt(218,y,line,26)+txt(1240,y,[data.weeks.at(-1)?.at(-1)?.date,'ongoing',data.dates.react_native_examen,data.dates.Examen_cpp][i]||date,22,mut,'end'),i*.3)
  })
  await card('about',1280,310,body,cfg.about.map(a=>a[1]).join('. '))
  function logo(label,x,y,size){
@@ -87,7 +87,7 @@ for(const dark of [true,false]){
  const rows=Object.entries(data.lang).sort((a,b)=>b[1]-a[1])
  const total=rows.reduce((s,r)=>s+r[1],0)
  if(rows.length>6)rows.splice(5,Infinity,['Other',rows.slice(5).reduce((s,r)=>s+r[1],0)])
- const colors=[hot,red,pal[2],dark?'#ffac91':'#f58f75',mut,fg]
+ const colors=(dark?'FAFAFA D4D4D4 AFAFAF 898989 676767 474747':'161616 393939 5E5E5E 838383 A5A5A5 C8C8C8').split(' ').map(x=>'#'+x)
  let sum=0,pos=0
  body=title('Languages')
  rows.forEach(([s,n],i)=>{
@@ -120,7 +120,7 @@ for(const dark of [true,false]){
  await card('streak',1280,330,body,'Contributions: '+(data.total??'–')+', current streak '+run.length+', longest '+best.length,100,'',true)
  await card('projects',1280,82,anim(title('Selected projects')),'Selected projects')
  for(const [i,[name,line,lang,tags]] of cfg.projects.entries()){
- await card('project-'+i,630,194,anim(title(name)+txt(585,51,'/>',25,hot,'end')+txt(34,102,line,19)+sq(34,145,14,red,7)+txt(60,158,lang,20)+txt(595,158,tags,20,mut,'end'),i*.2,'drop'),name+' | '+line,49,'https://github.com/'+cfg.user+'/'+name)
+ await card('project-'+i,630,194,anim(title(name)+txt(585,51,'/>',25,hot,'end')+txt(34,102,line,19)+sq(34,145,14,accent,7)+txt(60,158,lang,20)+txt(595,158,tags,20,mut,'end'),i*.2,'drop'),name+' | '+line,49,'https://github.com/'+cfg.user+'/'+name)
  if(i%2)md+='\n\n'
  }
  for(const [i,[label,url]] of cfg.links.entries())await card('link-'+i,300,86,anim(logo(label,24,25,36)+txt(79,51,label,24),i*.2,'flip'),label,23,url)
