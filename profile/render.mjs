@@ -15,7 +15,8 @@ const glyph={D:[30,17,17,17,17,17,30],O:[14,17,17,17,17,17,14],T:[31,4,4,4,4,4,4
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 const rand=i=>Math.abs(Math.sin(i*12.9898+78.233)*43758.5453)%1
-const out='profile/cards/'
+const out='profile/cards/grayscale/'
+const versions=new Map()
 fs.mkdirSync(out,{recursive:true})
 let md,preview=''
 for(const dark of [true,false]){
@@ -28,7 +29,7 @@ for(const dark of [true,false]){
  const anim=(s,d=0,k='pop')=>`<g style="animation:${k} 12s ${(d-11.5).toFixed(3)}s infinite;transform-box:fill-box;transform-origin:center">${s}</g>`
  const title=(s)=>sq(34,31,16,accent)+txt(65,49,s,26)
  const pic=(name,alt,width,url)=>{
- const img=`<picture><source media="(prefers-color-scheme: dark)" srcset="${out}${name}-dark.svg"><img width="${width}%" src="${out}${name}-light.svg" alt="${esc(alt)}"></picture>`
+ const img=`<picture><source media="(prefers-color-scheme: dark)" srcset="${out}${name}-dark.svg?v=${versions.get(name+"-dark")}"><img width="${width}%" src="${out}${name}-light.svg?v=${versions.get(name+"-light")}" alt="${esc(alt)}"></picture>`
  return url?`<a href="${esc(url)}">${img}</a>`:img
  }
  md=''
@@ -45,6 +46,7 @@ for(const dark of [true,false]){
  @media(prefers-reduced-motion:reduce){g{animation:none!important}}</style>
  <rect x="1" y="1" width="${w-2}" height="${h-2}" rx="24" fill="${bg}" stroke="${border}" stroke-width="2"/>${body}</svg>`
  if(validate&&validate.validate(svg)!==true)throw Error(name+' invalid SVG')
+ versions.set(name+'-'+mode,createHash('sha256').update(svg).digest('hex').slice(0,12))
  fs.writeFileSync(out+name+'-'+mode+'.svg',svg)
  md+=pic(name,alt,width,url)+(width===100?'\n\n':' ')
  preview+='<img width="'+width+'%" src="'+out+name+'-'+mode+'.svg" alt="'+esc(alt)+'"> '
