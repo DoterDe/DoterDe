@@ -15,13 +15,13 @@ const glyph={D:[30,17,17,17,17,17,30],O:[14,17,17,17,17,17,14],T:[31,4,4,4,4,4,4
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 const rand=i=>Math.abs(Math.sin(i*12.9898+78.233)*43758.5453)%1
-const out='profile/cards/grayscale/'
+const out='profile/cards/blue-gray/'
 const versions=new Map()
 fs.mkdirSync(out,{recursive:true})
 let md,preview=''
 for(const dark of [true,false]){
  const mode=dark?'dark':'light'
- const [bg,border,fg,mut,...pal]=(dark?'111111 3C3C3C FAFAFA BEBEBE 272727 666666 919191 BDBDBD F0F0F0':'FAFAFA CCCCCC 141414 515151 E7E7E7 A0A0A0 777777 505050 202020').split(' ').map(x=>'#'+x)
+ const [bg,border,fg,mut,...pal]=(dark?'0D1117 30363D F0F6FC A9B5C3 1B222B 25476D 1F6FEB 4493F8 79C0FF':'FFFFFF D1D9E0 1F2328 59636E EFF2F5 A5CDFB 54AEFF 0969DA 0550AE').split(' ').map(x=>'#'+x)
  const hot=pal[4],accent=pal[3]
  const rect=(x,y,w,h,c,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
  const sq=(x,y,w,c,r)=>rect(x,y,w,w,c,r)
@@ -51,16 +51,17 @@ for(const dark of [true,false]){
  md+=pic(name,alt,width,url)+(width===100?'\n\n':' ')
  preview+='<img width="'+width+'%" src="'+out+name+'-'+mode+'.svg" alt="'+esc(alt)+'"> '
  }
- const shades=dark?['101010','343434','606060','909090','B8B8B8','DEDEDE','FFFFFF']:['080808','292929','505050','767676','A0A0A0','CACACA','F2F2F2']
+ const shades=dark?['0D1117','273341','536578','899BAD','B7C7D8','DCE6F0','F0F6FC']:['161B22','25374A','465C73','71879C','A1B2C3','CBD8E5','EFF2F5']
  let body=range(1600,i=>{
  const x=i%40,y=Math.floor(i/40),v=avatar?avatar[i]:255
  const level=avatar?Math.round(v*6/255):(glyph.D[Math.floor(y/5)-1]&(16>>Math.floor((x-8)/5))&&x>=8?5:0)
- return anim(sq(32+9*x,31+9*y,7,'#'+shades[level],1.6),(x+y)*.016)
+ const tint=level>=2&&level<=4&&rand(i)<.14&&(x<8||x>31||y>32)
+ return anim(sq(32+9*x,31+9*y,7,tint?pal[level-1]:'#'+shades[level],1.6),(x+y)*.016)
  })
  body+=range(45*9,i=>{
  const x=i%45,y=Math.floor(i/45),a=445+x*17,b=73+y*17,k=x-2
  const on=k>=0&&k%6<5&&(glyph[cfg.user.toUpperCase()[Math.floor(k/6)]]?.[y-1]&(16>>(k%6)))
- return sq(a,b,14,pal[Math.floor(rand(i)**4*2)])+(on?anim('<rect x="'+a+'" y="'+b+'" width="14" height="14" rx="4"/>',x*.035,'glow'):'')
+ return sq(a,b,14,pal[Math.floor(rand(i)**4*2)])+(on?anim('<rect fill="'+(k<30?fg:hot)+'" x="'+a+'" y="'+b+'" width="14" height="14" rx="4"/>',x*.035,'glow'):'')
  })
  await card('header',1280,420,'<g fill="'+hot+'">'+body+'</g>'+txt(446,283,cfg.name,38)+txt(446,330,cfg.role,28,hot)+txt(446,374,cfg.location,24,mut),cfg.name+' | '+cfg.role+' | '+cfg.location)
  body=title('git log --graph')+txt(1240,49,'HEAD -> master',22,hot,'end')
@@ -83,13 +84,13 @@ for(const dark of [true,false]){
  body=title('GitHub')+txt(34,88,'Past year: commits, PRs, issues',19,mut)
  labels.forEach((s,i)=>{
  const x=74+i*120,n=data.stats[i],height=n?Math.ceil(9*Math.log1p(n)/Math.log1p(Math.max(...data.stats))):0
- body+=range(height,j=>anim(rect(x-38,292-j*19,76,15,pal[2+Math.floor(3*j/height)]),j*.11+i*.09,'drop'))+txt(x,295-height*19,n??'–',25,fg,'middle')+txt(x,342,s,20,mut,'middle')
+ body+=range(height,j=>anim(rect(x-38,292-j*19,76,15,j<height*.35?mut:pal[2+Math.floor(3*j/height)]),j*.11+i*.09,'drop'))+txt(x,295-height*19,n??'–',25,fg,'middle')+txt(x,342,s,20,mut,'middle')
  })
  await card('stats',630,376,body,labels.map((s,i)=>s+' '+(data.stats[i]??'–')).join(', '),49,'',true)
  const rows=Object.entries(data.lang).sort((a,b)=>b[1]-a[1])
  const total=rows.reduce((s,r)=>s+r[1],0)
  if(rows.length>6)rows.splice(5,Infinity,['Other',rows.slice(5).reduce((s,r)=>s+r[1],0)])
- const colors=(dark?'FAFAFA D4D4D4 AFAFAF 898989 676767 474747':'161616 393939 5E5E5E 838383 A5A5A5 C8C8C8').split(' ').map(x=>'#'+x)
+ const colors=(dark?'76B7FF B7C3D0 1F6FEB 778495 CFE9FF 435263':'0969DA 536476 54AEFF 939EAA 002C66 C3CFDA').split(' ').map(x=>'#'+x)
  let sum=0,pos=0
  body=title('Languages')
  rows.forEach(([s,n],i)=>{
@@ -127,7 +128,7 @@ for(const dark of [true,false]){
  }
  for(const [i,[label,url]] of cfg.links.entries())await card('link-'+i,300,86,anim(logo(label,24,25,36)+txt(79,51,label,24),i*.2,'flip'),label,23,url)
  md+='\n\n'
- await card('footer',1280,98,txt(32,58,'$ git push origin master',22)+range(28,i=>anim(sq(393+i*20,40,16,pal[i<15?3:4]),i*.05))+anim(txt(1244,58,'Everything up-to-date',21,mut,'end'),1.55),'git push origin master · Everything up-to-date')
+ await card('footer',1280,98,txt(32,58,'$ git push origin master',22)+range(28,i=>anim(sq(393+i*20,40,16,i<10?mut:pal[i<20?3:4]),i*.05))+anim(txt(1244,58,'Everything up-to-date',21,mut,'end'),1.55),'git push origin master · Everything up-to-date')
  preview+='</section>'
 }
 fs.writeFileSync('preview.html','<!doctype html><meta charset="utf-8"><title>DoterDe</title><style>body{margin:auto;max-width:900px}section{padding:20px;text-align:center}img{vertical-align:top;margin-bottom:12px}</style>'+preview)
