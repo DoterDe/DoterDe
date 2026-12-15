@@ -2,6 +2,6 @@
  @keyframes pop{0%,82%{opacity:1;transform:scale(1)}86%,96%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
  @keyframes drop{0%,82%{opacity:1;transform:none}87%,96%{opacity:0;transform:translateY(-42px)}100%{opacity:1;transform:none}}
  @keyframes flip{0%,82%,100%{transform:scaleX(1)}87%,95%{transform:scaleX(0)}}
- @keyframes glow{0%,82%,100%{opacity:1}87%,95%{opacity:0}98%{opacity:1;fill:#FBF3EC}}
+ @keyframes glow{0%,82%,100%{opacity:1}87%,95%{opacity:0}98%{opacity:1;fill:#FAFAFA}}
  @media(prefers-reduced-motion:reduce){g{animation:none!important}}</style>
- <rect x="1" y="1" width="1278" height="80" rx="24" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/><g style="animation:pop 12s -11.500s infinite;transform-box:fill-box;transform-origin:center"><rect x="34" y="31" width="16" height="16" rx="4" fill="#E1141A"/><text x="65" y="49" fill="#FBF3EC" font-size="26" text-anchor="start">Selected projects</text></g></svg>
+ <rect x="1" y="1" width="1278" height="80" rx="24" fill="#111111" stroke="#3C3C3C" stroke-width="2"/><g style="animation:pop 12s -11.500s infinite;transform-box:fill-box;transform-origin:center"><rect x="34" y="31" width="16" height="16" rx="4" fill="#BDBDBD"/><text x="65" y="49" fill="#FAFAFA" font-size="26" text-anchor="start">Selected projects</text></g></svg>
