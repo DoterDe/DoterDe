@@ -1,0 +1,36 @@
+name: Profile cards
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 1 * * *'
+  push:
+    branches: [master]
+    paths:
+      - 'profile/**'
+      - '!profile/cards/**'
+      - 'package*.json'
+      - '.github/workflows/profile-cards.yml'
+permissions:
+  contents: write
+concurrency: profile-cards
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: if test -f package-lock.json; then npm ci; else npm install; fi
+      - run: node profile/fetch.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: node profile/render.mjs
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Readme.md profile/cards package-lock.json profile/avatar.jpg
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh profile cards'
+          git push

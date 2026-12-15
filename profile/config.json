@@ -1,0 +1,86 @@
+{
+  "user": "DoterDe",
+  "name": "Abdurrokhman Koblan",
+  "role": "Python & web developer",
+  "location": "Astana, Kazakhstan",
+  "about": [
+    [
+      "HEAD",
+      "Building web apps with Django and React"
+    ],
+    [
+      "focus",
+      "Exploring API design and automation"
+    ],
+    [
+      "mobile",
+      "Built a tap game in React Native"
+    ],
+    [
+      "C++",
+      "Wrote a console version of Hangman"
+    ]
+  ],
+  "stack": [
+    "Python",
+    "Django",
+    "Flask",
+    "React",
+    "JavaScript",
+    "C++",
+    "HTML5",
+    "CSS",
+    "PostgreSQL",
+    "SQLite",
+    "Git",
+    "GitHub",
+    "Docker",
+    "Node.js",
+    "Selenium",
+    "VS Code"
+  ],
+  "projects": [
+    [
+      "Diplom_Step",
+      "A React frontend with a Django API and JWT login.",
+      "Python",
+      "Django · React"
+    ],
+    [
+      "dj_final_exam",
+      "A social feed with posts, likes and comments.",
+      "Python",
+      "Django · REST"
+    ],
+    [
+      "react_native_examen",
+      "A mobile tapping game with upgrades.",
+      "JavaScript",
+      "React Native · Expo"
+    ],
+    [
+      "Examen_cpp",
+      "Console Hangman with words loaded from a file.",
+      "C++",
+      "STL · File I/O"
+    ]
+  ],
+  "links": [
+    [
+      "GitHub",
+      "https://github.com/DoterDe"
+    ],
+    [
+      "Repositories",
+      "https://github.com/DoterDe?tab=repositories"
+    ],
+    [
+      "Activity",
+      "https://github.com/DoterDe?tab=overview#year-list-container"
+    ],
+    [
+      "Email",
+      "mailto:chil.dima008@gmail.com"
+    ]
+  ]
+}

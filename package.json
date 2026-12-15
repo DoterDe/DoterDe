@@ -1,0 +1,14 @@
+{
+  "name": "doterde-profile",
+  "private": true,
+  "scripts": {
+    "build": "node profile/fetch.mjs && node profile/render.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.34.3",
+    "simple-icons": "15.12.0",
+    "subset-font": "2.4.0",
+    "@fontsource/jetbrains-mono": "5.2.5",
+    "fast-xml-parser": "5.5.6"
+  }
+}
