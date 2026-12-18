@@ -2,13 +2,13 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/blue-gray/header-dark.svg?v=59097ab1b6fc"><img width="100%" src="profile/cards/blue-gray/header-light.svg?v=34d5b9b29e7f" alt="Abdurrokhman Koblan | Python &amp; web developer | Astana, Kazakhstan"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/blue-gray/about-dark.svg?v=75bb7ebba811"><img width="100%" src="profile/cards/blue-gray/about-light.svg?v=606cbbefbf31" alt="Building web apps with Django and React. Exploring API design and automation. Built a tap game in React Native. Wrote a console version of Hangman"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/blue-gray/about-dark.svg?v=eafc2f39fb0f"><img width="100%" src="profile/cards/blue-gray/about-light.svg?v=83a5e056cf67" alt="Building web apps with Django and React. Exploring API design and automation. Built a tap game in React Native. Wrote a console version of Hangman"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/blue-gray/stack-dark.svg?v=8fbb6a9dc21f"><img width="100%" src="profile/cards/blue-gray/stack-light.svg?v=17bdfccebada" alt="Python, Django, Flask, React, JavaScript, C++, HTML5, CSS, PostgreSQL, SQLite, Git, GitHub, Docker, Node.js, Selenium, VS Code"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/blue-gray/stats-dark.svg?v=07e1bb80528b"><img width="49%" src="profile/cards/blue-gray/stats-light.svg?v=5eed5e648ca1" alt="Commits 157, PRs 5, Issues 0, Stars 0, Repos 107"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/blue-gray/languages-dark.svg?v=657f82e0f6b8"><img width="49%" src="profile/cards/blue-gray/languages-light.svg?v=8881d7103a8b" alt="Code by size: Python, TypeScript, HTML, CSS, JavaScript, Other"></picture> 
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/blue-gray/streak-dark.svg?v=860e1d4881a7"><img width="100%" src="profile/cards/blue-gray/streak-light.svg?v=e875875302d0" alt="Contributions: 166, current streak 1, longest 4"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/blue-gray/streak-dark.svg?v=8d0980bdc194"><img width="100%" src="profile/cards/blue-gray/streak-light.svg?v=eb737e03b266" alt="Contributions: 166, current streak 0, longest 4"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/blue-gray/projects-dark.svg?v=17ea5d59c1cc"><img width="100%" src="profile/cards/blue-gray/projects-light.svg?v=ef431949f962" alt="Selected projects"></picture>
 
